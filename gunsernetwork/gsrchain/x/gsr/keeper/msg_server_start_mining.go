@@ -4,16 +4,11 @@ import (
 	"context"
 
 	"gsrchain/x/gsr/types"
-
-	errorsmod "cosmossdk.io/errors"
 )
 
 func (k msgServer) StartMining(ctx context.Context, msg *types.MsgStartMining) (*types.MsgStartMiningResponse, error) {
-	if _, err := k.addressCodec.StringToBytes(msg.Creator); err != nil {
-		return nil, errorsmod.Wrap(err, "invalid authority address")
+	if err := k.start(ctx, msg.Creator); err != nil {
+		return nil, err
 	}
-
-	// TODO: Handle the message
-
 	return &types.MsgStartMiningResponse{}, nil
 }

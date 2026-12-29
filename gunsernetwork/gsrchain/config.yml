@@ -1,27 +1,44 @@
 version: 1
 validation: sovereign
-default_denom: stake
-accounts: 
-- name: alice
+default_denom: ugsr
+accounts:
+- name: community
+  address: gsr1ph9cmp95xrch4v5lswckjzvnzdtxngxwwfy2x6
   coins:
-  - 20000token
-  - 200000000stake
-- name: bob
+  - 6000000000000ugsr
+- name: ecosystem
   coins:
-  - 10000token
-  - 100000000stake
+  - 1500000000000ugsr
+- name: treasury
+  coins:
+  - 999999000000ugsr
+- name: attestor
+  address: gsr1lvnd0qchd55pj2z76mxgxtc6cfrem6ma2nk4r7
+  coins:
+  - 1000000ugsr
+- name: liquidity
+  coins:
+  - 800000000000ugsr
+- name: validators
+  coins:
+  - 500000000000ugsr
+- name: security
+  coins:
+  - 200000000000ugsr
 client:
   openapi:
     path: docs/static/openapi.json
-faucet:
-  name: bob
-  coins:
-  - 5token
-  - 100000stake
 validators:
-- name: alice
-  bonded: 100000000stake
-- name: validator1
-  bonded: 200000000stake
-- name: validator2
-  bonded: 100000000stake
+- name: validators
+  bonded: 100000000000ugsr
+genesis:
+  chain_id: gunser-testnet-1
+  app_state:
+    mint:
+      minter:
+        inflation: "0.000000000000000000"
+      params:
+        mint_denom: ugsr
+        inflation_rate_change: "0.000000000000000000"
+        inflation_max: "0.000000000000000000"
+        inflation_min: "0.000000000000000000"
