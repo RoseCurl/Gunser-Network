@@ -1,0 +1,13 @@
+syntax = "proto3";
+package gsrchain.gsr.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "gsrchain/x/gsr/types";
+
+// Params defines the parameters for the module.
+message Params {
+  option (amino.name) = "gsrchain/x/gsr/Params";
+  option (gogoproto.equal) = true;
+}

@@ -1,0 +1,34 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GunserNetwork Testnet</title>
+<style>
+:root{--bg:#070d1c;--card:#111b31;--tx:#f4f1ea;--mu:#9aa3b5;--gold:#e2bf73}
+.light{--bg:#f6f3ec;--card:#fff;--tx:#0b1530;--mu:#5d6678;--gold:#8f6a28}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui}
+main{max-width:420px;margin:auto;padding:16px 16px 90px;text-align:center}
+.c{background:var(--card);border:1px solid #d4af6255;border-radius:18px;padding:16px;margin:12px 0}
+b.n{display:block;font-size:30px;color:var(--gold)}small{color:var(--mu)}
+button{border:0;border-radius:14px;padding:12px;background:var(--card);color:var(--tx);cursor:pointer}
+button.p{width:100%;background:linear-gradient(#f5d98f,#c99f4e);color:#111;font-weight:700}button:disabled{opacity:.5}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card)}
+nav button{flex:1;max-width:90px}nav .on{color:var(--gold)}input{width:100%}
+</style>
+<main><button id="lang">EN</button> <button id="theme">☀/☾</button>
+<p><img src="logo.svg" width="110" alt="GSR"></p><h2>GunserNetwork</h2><small>One Network. One Future.</small>
+<div class="c" id="warn"></div><div id="view"></div></main><nav id="nav"></nav>
+<script>
+let L='id',page=0,refs=0,bal=0,end=0;
+const T={id:{w:'SIMULASI: belum terhubung ke blockchain. Saldo ini bukan aset.',tabs:['Beranda','Mining','Dompet','Tim','Profil'],bal:'Saldo simulasi',rw:'Reward per 24 jam',start:'Mulai Mining',claim:'Klaim',ref:'Simulasi referral valid',no:'Belum tersedia. Menunggu node testnet dan wallet.',dev:'Developer'},
+en:{w:'SIMULATION: not connected to a blockchain. This balance is not an asset.',tabs:['Home','Mining','Wallet','Team','Profile'],bal:'Simulated balance',rw:'Reward per 24 hours',start:'Start Mining',claim:'Claim',ref:'Simulated valid referrals',no:'Not available yet. Needs the testnet node and wallet.',dev:'Developer'}};
+const $=i=>document.getElementById(i),rate=()=>1+.5*Math.min(refs,20);
+let pending=0;
+function draw(){const t=T[L];$('warn').textContent='TESTNET • '+t.w;
+$('nav').innerHTML=t.tabs.map((n,i)=>`<button class="${i==page?'on':''}" onclick="page=${i};draw()">${n}</button>`).join('');
+$('view').innerHTML=page<2?`<div class="c">${t.bal}<b class="n">${bal.toFixed(2)} GSR</b></div><div class="c">${t.rw}<b class="n">${rate().toFixed(2)} GSR</b><p id="cd"></p><button class="p" id="go" onclick="mine()"></button></div>${page==1?`<div class="c">${t.ref}: ${refs}<input type="range" max="25" value="${refs}" onchange="refs=+this.value;draw()"></div>`:''}`:
+page==3?`<div class="c">${t.dev}<b class="n">YashaDeva</b></div>`:`<div class="c">${t.no}</div>`;tick()}
+function mine(){if(!end){end=Date.now()+864e5;pending=rate()}else if(Date.now()>=end){bal+=pending;end=0}draw()}
+function tick(){if(!$('go'))return;const s=Math.max(0,Math.ceil((end-Date.now())/1000));
+$('cd').textContent=end?[s/3600,s%3600/60,s%60].map(x=>String(x|0).padStart(2,'0')).join(':'):'24:00:00';
+$('go').textContent=end&&!s?T[L].claim:T[L].start;$('go').disabled=end&&s>0}
+$('lang').onclick=()=>{L=L=='id'?'en':'id';$('lang').textContent=L=='id'?'EN':'ID';draw()};
+$('theme').onclick=()=>document.body.classList.toggle('light');
+setInterval(tick,1000);draw()
+</script></html>

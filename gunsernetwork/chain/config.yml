@@ -1,0 +1,18 @@
+# Genesis testnet. Alokasi masih PROPOSAL (total 10.000.000 GSR).
+version: 1
+accounts:
+  - {name: community, coins: ["6000000000000ugsr"]}   # nanti pindah ke module account
+  - {name: ecosystem, coins: ["1500000000000ugsr"]}
+  - {name: treasury, coins: ["1000000000000ugsr"]}
+  - {name: liquidity, coins: ["800000000000ugsr"]}
+  - {name: validators, coins: ["500000000000ugsr"]}
+  - {name: security, coins: ["200000000000ugsr"]}
+validators:
+  - {name: validators, bonded: "100000000000ugsr"}
+genesis:
+  chain_id: gunser-testnet-1
+  app_state:
+    staking: {params: {bond_denom: ugsr}}
+    mint:
+      minter: {inflation: "0.000000000000000000"}
+      params: {mint_denom: ugsr, inflation_rate_change: "0.000000000000000000", inflation_max: "0.000000000000000000", inflation_min: "0.000000000000000000"}

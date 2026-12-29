@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package gsrchain.gsr.v1;
+
+import "amino/amino.proto";
+import "cosmos/msg/v1/msg.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+import "gsrchain/gsr/v1/params.proto";
+
+option go_package = "gsrchain/x/gsr/types";
+
+// Msg defines the Msg service.
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  // UpdateParams defines a (governance) operation for updating the module
+  // parameters. The authority defaults to the x/gov module account.
+  rpc UpdateParams(MsgUpdateParams) returns (MsgUpdateParamsResponse);
+
+  // Register defines the Register RPC.
+  rpc Register(MsgRegister) returns (MsgRegisterResponse);
+
+  // StartMining defines the StartMining RPC.
+  rpc StartMining(MsgStartMining) returns (MsgStartMiningResponse);
+
+  // ClaimReward defines the ClaimReward RPC.
+  rpc ClaimReward(MsgClaimReward) returns (MsgClaimRewardResponse);
+
+  // ValidateReferral defines the ValidateReferral RPC.
+  rpc ValidateReferral(MsgValidateReferral) returns (MsgValidateReferralResponse);
+}
+// MsgUpdateParams is the Msg/UpdateParams request type.
+message MsgUpdateParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "gsrchain/x/gsr/MsgUpdateParams";
+
+  // authority is the address that controls the module (defaults to x/gov unless overwritten).
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // params defines the module parameters to update.
+
+  // NOTE: All parameters must be supplied.
+  Params params = 2 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// MsgUpdateParamsResponse defines the response structure for executing a
+// MsgUpdateParams message.
+message MsgUpdateParamsResponse {}
+
+// MsgRegister defines the MsgRegister message.
+message MsgRegister {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string referrer = 2;
+}
+
+// MsgRegisterResponse defines the MsgRegisterResponse message.
+message MsgRegisterResponse {}
+
+// MsgStartMining defines the MsgStartMining message.
+message MsgStartMining {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+// MsgStartMiningResponse defines the MsgStartMiningResponse message.
+message MsgStartMiningResponse {}
+
+// MsgClaimReward defines the MsgClaimReward message.
+message MsgClaimReward {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+// MsgClaimRewardResponse defines the MsgClaimRewardResponse message.
+message MsgClaimRewardResponse {}
+
+// MsgValidateReferral defines the MsgValidateReferral message.
+message MsgValidateReferral {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string referee = 2;
+}
+
+// MsgValidateReferralResponse defines the MsgValidateReferralResponse message.
+message MsgValidateReferralResponse {}
